@@ -1,0 +1,33 @@
+version: 2
+
+updates:
+  # NuGet: Dependabot only reports here; no pull requests are opened (limit 0). The nuget-reference-check
+  # workflow reports outdated, deprecated and vulnerable packages, and dotnet restore fails on vulnerable ones
+  # (NuGetAudit, see Directory.Build.props).
+  - package-ecosystem: "nuget"
+    directory: "/"
+    target-branch: "development"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    versioning-strategy: "widen"
+    commit-message:
+      prefix: "chore"
+      prefix-development: "chore"
+      include: "scope"
+
+  # Every action in .github/workflows is pinned to a full commit SHA. Dependabot understands those pins and bumps
+  # both the SHA and the trailing "# vX.Y.Z" comment, which keeps the pins from going stale.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "development"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+    groups:
+      # init and analyze must run the same version: bumped separately, each pull request fails with
+      # "Loaded a configuration file for version 'x', but running version 'y'"
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"

@@ -134,6 +134,16 @@ On .NET 8, 10 or any other modern runtime you don't have to do anything: NuGet p
 
 Every NuGet package contains an SPDX 2.2 SBOM at `_manifest/spdx_2.2/manifest.spdx.json`, generated during the build. It lists the components and dependencies of the package with their versions, so you can track vulnerabilities and audit what you ship. See the [SBOM](https://github.com/STARIONGROUP/reqifsharp/wiki/SBOM) page for how to extract it.
 
+Starting with the release after 10.1.2, each [GitHub release](https://github.com/STARIONGROUP/reqifsharp/releases) also has a CycloneDX SBOM of both packages (`ReqIFSharp.<version>.cdx.json`), the packages themselves, and a signed attestation binding every `.nupkg` to that SBOM. Verify a package with the [GitHub CLI](https://cli.github.com/):
+
+```
+gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp --predicate-type https://cyclonedx.org/bom
+```
+
+nuget.org adds its own repository signature to every package it receives, which changes the file, so verify the `.nupkg` attached to the GitHub release; the integrity of a package downloaded from nuget.org is covered by that NuGet signature. Releases are immutable once published.
+
+See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
+
 ## Contributing
 
 Contributions are welcome: bug reports, documentation fixes and pull requests alike. Read the [contribution guidelines](https://github.com/STARIONGROUP/reqifsharp/blob/development/.github/CONTRIBUTING.md) first. Before we can accept a code contribution, we ask contributors to sign the Contributor License Agreement (CLA) and send it digitally signed to s.gerene@stariongroup.eu. The CLAs are in the [CLA](https://github.com/STARIONGROUP/reqifsharp/tree/development/CLA) folder.
