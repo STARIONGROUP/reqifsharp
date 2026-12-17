@@ -4,15 +4,20 @@
 
     <PropertyGroup>
         <TargetFramework>netstandard2.0</TargetFramework>
-        <Version>10.1.2</Version>
+        <Version>11.0.0</Version>
         <Title>ReqIFSharp</Title>
         <Description>A .NET library to deserialize (read) and serialize (write) OMG ReqIF documents.</Description>
         <PackageId>ReqIFSharp</PackageId>
         <PackageIcon>reqifsharp-logo-small.png</PackageIcon>
         <Authors>Sam Gerené, Alexander van Delft</Authors>
         <PackageReleaseNotes>
-            - [Update] Microsoft.Sbom.Targets to version 4.1.13
-            - [Refactor] centralize shared MSBuild and package settings; building from source requires the .NET 10 SDK and C# 14
+            - [Add] methods to build a ReqIF document in code: ReqIF.Create, ReqIFContent.Create..., CreateAttributeDefinition, CreateEnumValue, CreateAttributeValue, AddChild; Identifiable.CreateIdentifier and MarkAsChanged; fixes #85
+            - [Add] AttributeValueXHTML.ExtractNormalizedTextFromValue for plain text with normalized whitespace; fixes #92
+            - [Add] AccessControlledElement.IsEditableSpecified; fixes #86
+            - [Breaking] XHTML attribute values keep their leading and trailing whitespace; IsEditable false writes IS-EDITABLE="false"; elements in a foreign namespace are skipped with a warning; fixes #85, #86, #97
+            - [Fix] read documents whose elements use a namespace prefix (#87), without whitespace between elements (#94), and THE-ORIGINAL-VALUE of XHTML values (#95)
+            - [Fix] infinite real values are written as INF/-INF; writing an ALTERNATIVE-ID no longer throws; an explicit IS-EDITABLE="false" is kept; attribute values log; AttributeValueXHTML constructors no longer leave ExternalObjects null (#98)
+            - [Add] the GitHub release has a CycloneDX SBOM of both packages and a signed attestation binding each package to it; releases are immutable; fixes #110
         </PackageReleaseNotes>
     </PropertyGroup>
 

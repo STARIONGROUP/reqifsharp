@@ -2,16 +2,16 @@
 
   <PropertyGroup>
       <TargetFramework>netstandard2.0</TargetFramework>
-      <Version>5.2.2</Version>
+      <Version>6.0.0</Version>
       <Title>ReqIFSharp.Extensions</Title>
       <Description>A .NET library that provides extenions and services to operate on ReqIF documents.</Description>
       <PackageId>ReqIFSharp.Extensions</PackageId>
       <PackageIcon>reqifsharp-extensions-logo-small.png</PackageIcon>
       <Authors>Sam Gerené</Authors>
       <PackageReleaseNotes>
-          - [Update] to reqifsharp version 10.1.2
-          - [Update] Microsoft.Sbom.Targets to version 4.1.13
-          - [Refactor] centralize shared MSBuild and package settings; building from source requires the .NET 10 SDK and C# 14
+          - [Update] to reqifsharp version 11.0.0
+          - [Fix] QueryExternalObjects and QueryBase64PayloadsAsync no longer throw for values created with new AttributeValueXHTML(loggerFactory); fixes #98
+          - [Add] the GitHub release has a CycloneDX SBOM of both packages and a signed attestation binding each package to it; releases are immutable; fixes #110
       </PackageReleaseNotes>
   </PropertyGroup>
 
