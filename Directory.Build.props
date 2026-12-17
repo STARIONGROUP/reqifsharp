@@ -16,4 +16,17 @@
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
     </PropertyGroup>
 
+    <!--
+        NuGetAudit: dotnet restore checks every package, transitive included, against the GitHub Advisory Database
+        and fails on high (NU1903) and critical (NU1904) vulnerabilities, locally and in CI. Fix one by overriding the
+        transitive package (its version in Directory.Packages.props, a PackageReference in the project that brings
+        it in); see SECURITY.md.
+    -->
+    <PropertyGroup Label="NuGetAudit">
+        <NuGetAudit>true</NuGetAudit>
+        <NuGetAuditMode>all</NuGetAuditMode>
+        <NuGetAuditLevel>low</NuGetAuditLevel>
+        <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors>
+    </PropertyGroup>
+
 </Project>

@@ -26,6 +26,16 @@ projects therefore set both `<IsPackable>false</IsPackable>` and
 `<GenerateDocumentationFile>false</GenerateDocumentationFile>`. The library `.csproj` files keep
 only per-package settings (version, title, description, id, icon, authors, release notes).
 
+**NuGetAudit.** `dotnet restore` fails on high and critical vulnerabilities (NU1903/NU1904) in
+any package, transitive included, locally too (`Directory.Build.props`). Fix one by overriding
+the transitive package: its version in `Directory.Packages.props` and a `PackageReference` in
+the project that brings it in. See `SECURITY.md`.
+
+**Release.** The manually triggered `release.yml` workflow packs, generates a CycloneDX SBOM of
+both packages and attests every `.nupkg` against it, pushes to NuGet, tags, and creates a draft
+GitHub release with the packages, symbols and SBOM. Releases are immutable once published, so
+everything is attached while the release is a draft.
+
 ## Common commands
 
 ```powershell
