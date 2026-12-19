@@ -33,7 +33,10 @@ the project that brings it in. See `SECURITY.md`.
 
 **Release.** The manually triggered `release.yml` workflow packs, generates a CycloneDX SBOM of
 both packages and attests every `.nupkg` against it, pushes to NuGet, tags, and creates a draft
-GitHub release with the packages, symbols and SBOM. Releases are immutable once published, so
+GitHub release with the packages, symbols and SBOM. Symbols are `.snupkg` packages
+(`SymbolPackageFormat` in `Directory.Build.targets`), which `dotnet nuget push` pushes with
+their `.nupkg` to the nuget.org symbol server. A `.snupkg` holds only PDBs; Source Link in the
+PDB points the debugger to the sources on GitHub. Releases are immutable once published, so
 everything is attached while the release is a draft.
 
 ## Common commands
