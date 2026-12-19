@@ -13,6 +13,7 @@
         <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
         <IncludeSource>true</IncludeSource>
         <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
         <GenerateSBOM>true</GenerateSBOM>
         <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>

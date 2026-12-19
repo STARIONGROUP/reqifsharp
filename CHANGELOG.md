@@ -8,6 +8,10 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ## [Unreleased]
 
+### Fixed
+
+- The symbols of both packages are published to the nuget.org symbol server as `.snupkg` packages, so debuggers can download them; before, they were built as `.symbols.nupkg` packages that nuget.org refused as duplicates of the packages. The GitHub release has the `.snupkg` files too. Versions already released keep their missing symbols ([#112](https://github.com/STARIONGROUP/ReqIFSharp/issues/112)).
+
 ## [11.0.0] - 2026-12-17
 
 ReqIFSharp.Extensions 6.0.0

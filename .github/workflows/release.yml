@@ -163,6 +163,7 @@ jobs:
         with:
           user: ${{ secrets.NUGET_USER }}
 
+      # Pushing X.nupkg also pushes the X.snupkg next to it to the nuget.org symbol server
       - name: Push to NuGet
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
@@ -187,4 +188,5 @@ jobs:
           body_path: RELEASE_NOTES.md
           files: |
             ReleaseBuilds/*.nupkg
+            ReleaseBuilds/*.snupkg
             ReleaseBuilds/*.cdx.json
