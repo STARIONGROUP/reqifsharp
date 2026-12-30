@@ -41,6 +41,11 @@ namespace ReqIFSharp
         private readonly List<XmlAttribute> attributes = new List<XmlAttribute>();
 
         /// <summary>
+        /// Backing field for <see cref="ArchiveEntryName"/>
+        /// </summary>
+        private string archiveEntryName;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReqIF"/> class
         /// </summary>
         public ReqIF()
@@ -87,6 +92,28 @@ namespace ReqIFSharp
         /// </remarks>
         [ReqIfProperty(aggregation: AggregationKind.None, lowerValue: 0, upperValue: 1, isOrdered: false, isReadOnly: false, isDerived: false, isDerivedUnion: false, isUnique: true, defaultValue: null)]
         public string Lang { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the file that holds this document in a reqifz archive, including its folder. It is set when the
+        /// document is read from an archive, and used when it is written to one. When it is null, a name is generated when the document is written.
+        /// </summary>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the value is not null and does not have the .reqif extension
+        /// </exception>
+        public string ArchiveEntryName
+        {
+            get => this.archiveEntryName;
+
+            set
+            {
+                if (value != null && !ReqIFAttachment.IsReqIFDocument(value))
+                {
+                    throw new ArgumentException($"The name of a ReqIF document in an archive must have the .reqif extension: {value}", nameof(value));
+                }
+
+                this.archiveEntryName = value;
+            }
+        }
 
         /// <summary>
         /// Creates an empty <see cref="ReqIF"/> document with a header and a content. Build the content with the
