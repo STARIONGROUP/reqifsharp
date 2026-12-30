@@ -163,7 +163,7 @@ namespace ReqIFSharp.Extensions.Tests.ReqIFExtensions
 
             Assert.Multiple(() =>
             {
-                Assert.That(values.Select(x => x.QueryFormattedValue()), Is.EqualTo(new[] { "REQ-1", "<xhtml:div xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">The text of REQ-1</xhtml:div>", "approved" }));
+                Assert.That(values.Select(x => x.QueryFormattedValue()), Is.EqualTo(new[] { "REQ-1", "<xhtml:div xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">The text of REQ-1</xhtml:div>", "Approved" }));
                 Assert.That(this.brew.QueryExternalObjects(), Is.Empty);
                 Assert.That(this.content.QueryExternalObjects(), Is.Empty);
                 Assert.That(this.brew.QueryTypeDisplayName(), Is.EqualTo("Spec Object"));

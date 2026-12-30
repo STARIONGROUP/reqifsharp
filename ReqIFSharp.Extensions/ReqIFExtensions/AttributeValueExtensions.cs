@@ -27,7 +27,8 @@ namespace ReqIFSharp.Extensions.ReqIFExtensions
         /// the subject <see cref="AttributeValue"/>
         /// </param>
         /// <returns>
-        /// a formatted string
+        /// a formatted string. An <see cref="AttributeValueEnumeration"/> is formatted as the long names of the selected
+        /// enumeration literals joined by ";", using the identifier of a literal that has no long name
         /// </returns>
         public static string QueryFormattedValue(this AttributeValue attributeValue)
         {
@@ -43,7 +44,7 @@ namespace ReqIFSharp.Extensions.ReqIFExtensions
                 case AttributeValueDate attributeValueDate:
                     return attributeValueDate.TheValue.ToString("yyyy-MM-dd, HH:mm:ss", CultureInfo.InvariantCulture);
                 case AttributeValueEnumeration attributeValueEnumeration:
-                    return string.Join(";", attributeValueEnumeration.Values.Select(x => x.Properties.OtherContent));
+                    return string.Join(";", attributeValueEnumeration.Values.Select(x => string.IsNullOrEmpty(x.LongName) ? x.Identifier : x.LongName));
                 case AttributeValueInteger attributeValueInteger:
                     return attributeValueInteger.TheValue.ToString(CultureInfo.InvariantCulture);
                 case AttributeValueReal attributeValueReal:

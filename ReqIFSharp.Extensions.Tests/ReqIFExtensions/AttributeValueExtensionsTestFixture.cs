@@ -11,6 +11,7 @@ namespace ReqIFSharp.Extensions.Tests.ReqIFExtensions
 {
     using System;
     using System.Collections.Generic;
+    using System.IO;
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
@@ -42,7 +43,7 @@ namespace ReqIFSharp.Extensions.Tests.ReqIFExtensions
             Assert.That(attributeValueDate.QueryFormattedValue(), Is.EqualTo("2015-12-01, 00:00:00"));
 
             var attributeValueEnumeration = specObject.Values.OfType<AttributeValueEnumeration>().Single();
-            Assert.That(attributeValueEnumeration.QueryFormattedValue(), Is.EqualTo("foo"));
+            Assert.That(attributeValueEnumeration.QueryFormattedValue(), Is.EqualTo("low"));
 
             var attributeValueInteger = specObject.Values.OfType<AttributeValueInteger>().Single();
             Assert.That(attributeValueInteger.QueryFormattedValue(), Is.EqualTo("1"));
@@ -62,12 +63,14 @@ namespace ReqIFSharp.Extensions.Tests.ReqIFExtensions
         {
             var enumerationValueA = new EnumValue
             {
-                Properties = new EmbeddedValue { OtherContent = "A" }
+                Identifier = "literal_a",
+                LongName = "A",
+                Properties = new EmbeddedValue { OtherContent = "other content" }
             };
 
             var enumerationValueB = new EnumValue
             {
-                Properties = new EmbeddedValue { OtherContent = "B" }
+                LongName = "B"
             };
 
             var attributeValueEnumeration = new AttributeValueEnumeration();
@@ -75,6 +78,31 @@ namespace ReqIFSharp.Extensions.Tests.ReqIFExtensions
             attributeValueEnumeration.Values.Add(enumerationValueB);
 
             Assert.That(attributeValueEnumeration.QueryFormattedValue(), Is.EqualTo("A;B"));
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        public void Verify_that_QueryFormattedValue_uses_the_identifier_of_a_literal_without_a_long_name(string longName)
+        {
+            var attributeValueEnumeration = new AttributeValueEnumeration();
+            attributeValueEnumeration.Values.Add(new EnumValue { Identifier = "literal_1", LongName = longName });
+
+            Assert.That(attributeValueEnumeration.QueryFormattedValue(), Is.EqualTo("literal_1"));
+        }
+
+        [Test]
+        public void Verify_that_QueryFormattedValue_returns_the_literal_names_of_a_deserialized_document()
+        {
+            var path = Path.Combine(TestContext.CurrentContext.TestDirectory, "TestData", "Datatype-Demo.reqif");
+
+            var values = new ReqIFDeserializer().Deserialize(path).First()
+                .CoreContent.SpecObjects
+                .SelectMany(x => x.Values)
+                .OfType<AttributeValueEnumeration>()
+                .Select(x => x.QueryFormattedValue())
+                .ToList();
+
+            Assert.That(values, Does.Contain("One;Two;Three"));
         }
 
         [Test]
