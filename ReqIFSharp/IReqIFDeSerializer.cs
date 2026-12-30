@@ -41,7 +41,7 @@ namespace ReqIFSharp
         /// Deserializes a <see cref="IEnumerable{ReqIF}"/> from a <see cref="Stream"/>.
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="fileExtensionKind">
         /// The <see cref="SupportedFileExtensionKind"/> that specifies whether the input <see cref="Stream"/>
@@ -82,7 +82,7 @@ namespace ReqIFSharp
         /// Asynchronously deserializes a <see cref="IEnumerable{ReqIF}"/> from a <see cref="Stream"/>.
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="fileExtensionKind">
         /// The <see cref="SupportedFileExtensionKind"/> that specifies whether the input <see cref="Stream"/>

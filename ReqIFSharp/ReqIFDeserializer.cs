@@ -94,7 +94,7 @@ namespace ReqIFSharp
         /// Deserializes a <see cref="IEnumerable{ReqIF}"/> from a <see cref="Stream"/>.
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="fileExtensionKind">
         /// The <see cref="SupportedFileExtensionKind"/> that specifies whether the input <see cref="Stream"/>
@@ -165,7 +165,7 @@ namespace ReqIFSharp
         /// Asynchronously deserializes a <see cref="IEnumerable{ReqIF}"/> from a <see cref="Stream"/>.
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="fileExtensionKind">
         /// The <see cref="SupportedFileExtensionKind"/> that specifies whether the input <see cref="Stream"/>
@@ -213,7 +213,7 @@ namespace ReqIFSharp
         /// Argument validation for stream based operations
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="validate">
         /// a value indicating whether the XML document needs to be validated or not
@@ -243,7 +243,7 @@ namespace ReqIFSharp
         /// Deserialize the provided <see cref="Stream"/> to ReqIF
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="fileExtensionKind">
         /// The <see cref="SupportedFileExtensionKind"/> that specifies whether the input <see cref="Stream"/>
@@ -298,13 +298,13 @@ namespace ReqIFSharp
                         
                 case SupportedFileExtensionKind.Reqifz:
 
-                    using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
+                    using (var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true))
                     {
                         this.logger.LogTrace("reading from reqifz");
 
                         var sw = Stopwatch.StartNew();
 
-                        var reqIfEntries = archive.Entries.Where(x => x.Name.EndsWith(".reqif", StringComparison.OrdinalIgnoreCase)).ToArray();
+                        var reqIfEntries = archive.Entries.Where(x => ReqIFAttachment.IsReqIFDocument(x.FullName)).ToArray();
                         if (reqIfEntries.Length == 0)
                         {
                             throw new FileNotFoundException($"No reqif file could be found in the archive.");
@@ -326,7 +326,7 @@ namespace ReqIFSharp
                                 {
                                     if (IsReqIFRootElement(xmlReader))
                                     {
-                                        var reqif = new ReqIF(this.loggerFactory);
+                                        var reqif = new ReqIF(this.loggerFactory) { ArchiveEntryName = zipArchiveEntry.FullName };
                                         reqif.ReadXml(xmlReader);
                                         reqifs.Add(reqif);
                                     }
@@ -348,7 +348,7 @@ namespace ReqIFSharp
         /// Asynchronously deserialize the provided <see cref="Stream"/> to ReqIF
         /// </summary>
         /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller and is not disposed
         /// </param>
         /// <param name="fileExtensionKind">
         /// The <see cref="SupportedFileExtensionKind"/> that specifies whether the input <see cref="Stream"/>
@@ -406,13 +406,13 @@ namespace ReqIFSharp
                     
                 case SupportedFileExtensionKind.Reqifz:
 
-                    using (var archive = new ZipArchive(stream, ZipArchiveMode.Read))
+                    using (var archive = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true))
                     {
                         this.logger.LogTrace("reading from reqifz archive");
 
                         var sw = Stopwatch.StartNew();
 
-                        var reqIfEntries = archive.Entries.Where(x => x.Name.EndsWith(".reqif", StringComparison.OrdinalIgnoreCase)).ToArray();
+                        var reqIfEntries = archive.Entries.Where(x => ReqIFAttachment.IsReqIFDocument(x.FullName)).ToArray();
                         if (reqIfEntries.Length == 0)
                         {
                             throw new FileNotFoundException($"No reqif file could be found in the archive.");
@@ -436,7 +436,7 @@ namespace ReqIFSharp
                                 {
                                     if (IsReqIFRootElement(xmlReader))
                                     {
-                                        var reqif = new ReqIF(loggerFactory);
+                                        var reqif = new ReqIF(loggerFactory) { ArchiveEntryName = zipArchiveEntry.FullName };
                                         await reqif.ReadXmlAsync(xmlReader, token);
                                         reqifs.Add(reqif);
                                     }

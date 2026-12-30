@@ -8,12 +8,21 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ## [Unreleased]
 
+### Added
+
+- Attachments, such as images and OLE objects, can be written into a `.reqifz` archive: `Serialize` and `SerializeAsync` have overloads that take a list of `ReqIFAttachment`, and `ReqIFAttachment.FromArchive` and `FromArchiveAsync` read the attachments of an existing archive ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
+- `ReqIF.ArchiveEntryName`: the name of the document in the archive it was read from, which can also be set ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
+
 ### Changed
 
+- **Breaking:** `IReqIFSerializer` has four new methods, the overloads of `Serialize` and `SerializeAsync` that take attachments. Classes that implement the interface need to add them ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
+- A document that was read from a `.reqifz` archive keeps its entry name when it is written to an archive; before, every document was renamed to `{index}_{header identifier}.reqif`. That name is still used for new documents. Set `ReqIF.ArchiveEntryName` to null to get it for a document that was read ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
+- `ReqIFDeserializer` no longer disposes the stream of the caller after reading a `.reqifz` archive, as was already the case for `.reqif`. Dispose the stream yourself if you relied on this ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
 - ReqIFSharp.Extensions: **Breaking:** `QueryFormattedValue()` formats an `AttributeValueEnumeration` as the long names of the selected literals, or the identifier of a literal without a long name, instead of their `OtherContent`, which is free text that most tools leave empty or fill with an internal value. Read `OtherContent` from the literals in `Values` if you need it ([#88](https://github.com/STARIONGROUP/ReqIFSharp/issues/88)).
 
 ### Fixed
 
+- An existing file is no longer lost when `Serialize` or `SerializeAsync` to a path fails or is cancelled: the output is written to a temporary file in the same folder, which replaces the existing file when it is complete ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
 - An `ALTERNATIVE-ID` that is empty or has an empty `IDENTIFIER`, which the ReqIF schema allows, is read as a null `AlternativeId` and is not written back; before, it was read as an `AlternativeId` without a value. Code that reads `AlternativeId.Identifier` needs a null check ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - The alternative identifier of an `EnumValue` is read; before, it was ignored, so it was lost when a document was read and written again ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - A `SpecHierarchy` keeps its own `IS-TABLE-INTERNAL` when it is read; before, it took the value of its last child that has the attribute ([#105](https://github.com/STARIONGROUP/ReqIFSharp/issues/105)).

@@ -83,7 +83,7 @@ The [Writing ReqIF](https://github.com/STARIONGROUP/reqifsharp/wiki/Writing-ReqI
 ## Why ReqIFSharp
 
 - **The whole standard.** Datatypes, spec types, spec objects, specification hierarchies, relations and relation groups, enumerations and rich XHTML text: the complete ReqIF 1.2 object model, as plain C# classes.
-- **Every file format.** `.reqif` XML, and `.reqifz` / `.zip` archives that hold several ReqIF documents plus embedded images and other attachments.
+- **Every file format.** `.reqif` XML, and `.reqifz` / `.zip` archives that hold several ReqIF documents plus embedded images and other attachments. To keep the attachments when you write an archive back, read them with `ReqIFAttachment.FromArchive` and pass them to the serializer.
 - **Optional schema validation.** Validate against the official ReqIF and XHTML schemas. They are embedded in the library, so validation works offline.
 - **Faithful round-trips.** Namespace declarations and attributes of the original document are kept when you read a file and write it back.
 - **Sync and async.** Every read and write has an `...Async` variant with cancellation support, from files or streams.
