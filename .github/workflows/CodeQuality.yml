@@ -32,10 +32,9 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore ReqIFSharp.sln
         
+      # the versions are in .config/dotnet-tools.json
       - name: Install tools
-        run: |
-          dotnet tool install --global dotnet-sonarscanner
-          dotnet tool install --global dotnet-coverage
+        run: dotnet tool restore
 
       - name: Sonarqube Begin
         if: env.HAS_SONAR_TOKEN == 'true'
@@ -48,7 +47,7 @@ jobs:
         run: dotnet build --no-restore --no-incremental /p:ContinuousIntegrationBuild=true
 
       - name: Run Tests and Compute Coverage
-        run: dotnet-coverage collect "dotnet test ReqIFSharp.sln --no-restore --no-build --verbosity normal" -f xml -o "coverage.xml" 
+        run: dotnet tool run dotnet-coverage collect "dotnet test ReqIFSharp.sln --no-restore --no-build --verbosity normal" -f xml -o "coverage.xml" 
 
       - name: Sonarqube end
         if: env.HAS_SONAR_TOKEN == 'true'

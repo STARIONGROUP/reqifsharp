@@ -1,7 +1,8 @@
 version: 2
 
 updates:
-  # The central package versions in Directory.Packages.props. Minor and patch updates are grouped into one pull request
+  # The central package versions in Directory.Packages.props and the .NET tools in .config/dotnet-tools.json. No pull
+  # request runs CycloneDX, only release.yml does: try an update of it before merging. Minor and patch updates are grouped into one pull request
   # a week, and a major update has its own. A version is proposed when it has been out for two weeks. The
   # nuget-reference-check workflow lists the outdated and deprecated packages and fails on vulnerable ones, and
   # dotnet restore fails on a high or critical vulnerability (NuGetAudit, see Directory.Build.props).

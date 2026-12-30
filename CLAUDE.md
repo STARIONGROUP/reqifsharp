@@ -34,7 +34,8 @@ the project that brings it in. See `SECURITY.md`.
 **Package updates.** Dependabot (`.github/dependabot.yml`) opens the pull requests that update
 packages, weekly, and ignores the versions that are kept low on purpose. The weekly
 `nuget-reference-check.yml` workflow lists outdated and deprecated packages in its log and fails
-on vulnerable ones; it does not run on a push or a pull request.
+on vulnerable ones; it does not run on a push or a pull request. The .NET tools of the workflows
+have fixed versions in `.config/dotnet-tools.json`; `dotnet tool restore` installs them.
 
 **Release.** The manually triggered `release.yml` workflow packs, generates a CycloneDX SBOM of
 both packages and attests every `.nupkg` against it, pushes to NuGet, tags, and creates a draft

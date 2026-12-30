@@ -48,6 +48,11 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      # The versions are in .config/dotnet-tools.json. Before the release commit, so that a problem with the tools
+      # stops the release early
+      - name: Restore the .NET tools
+        run: dotnet tool restore
+
       - name: Set date
         run: |
           DATE=$(date +'%Y-%m-%d')
@@ -130,11 +135,10 @@ jobs:
       - name: Generate SBOM
         run: |
           set -euo pipefail
-          dotnet tool install --global CycloneDX --version 6.3.2
           git ls-files '*.csproj' | xargs grep -l '<PackageId>' | sort \
             | jq -R . | jq -s '{solution: {path: "ReqIFSharp.sln", projects: .}}' > ReqIFSharp.packages.slnf
           jq -r '.solution.projects[]' ReqIFSharp.packages.slnf
-          dotnet-CycloneDX ReqIFSharp.packages.slnf \
+          dotnet tool run dotnet-CycloneDX ReqIFSharp.packages.slnf \
             --output ReleaseBuilds \
             --filename "ReqIFSharp.${VERSION}.cdx.json" \
             --output-format Json \
