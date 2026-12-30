@@ -65,6 +65,9 @@ namespace ReqIFSharp.Tests
             new object[] { FileName, "header field" },
             new object[] { FileName, "content section" },
             new object[] { FileName, "datatype" },
+            new object[] { FileName, "datatype child before" },
+            new object[] { FileName, "datatype child after" },
+            new object[] { "DefaultValueDemo.reqif", "datatype child without alternative id" },
             new object[] { FileName, "enum value" },
             new object[] { FileName, "embedded value" },
             new object[] { FileName, "spec type" },
@@ -387,6 +390,10 @@ namespace ReqIFSharp.Tests
                 return copy;
             }
 
+            // a ReqIF alternative id, in a foreign ALTERNATIVE-ID
+            XElement ForeignAlternativeId() => new XElement(Other + "ALTERNATIVE-ID",
+                new XElement(ns + "ALTERNATIVE-ID", new XAttribute("IDENTIFIER", "foreign-alternative-id")));
+
             switch (place)
             {
                 case "header field":
@@ -400,6 +407,13 @@ namespace ReqIFSharp.Tests
                     break;
                 case "datatype":
                     First("DATATYPE-DEFINITION-STRING").AddAfterSelf(ForeignCopy(First("DATATYPE-DEFINITION-STRING")));
+                    break;
+                case "datatype child before":
+                    First("DATATYPE-DEFINITION-STRING").AddFirst(ForeignAlternativeId());
+                    break;
+                case "datatype child after":
+                case "datatype child without alternative id":
+                    First("DATATYPE-DEFINITION-STRING").Add(ForeignAlternativeId());
                     break;
                 case "enum value":
                     First("ENUM-VALUE").AddAfterSelf(ForeignCopy(First("ENUM-VALUE")));
@@ -466,7 +480,7 @@ namespace ReqIFSharp.Tests
                 case var _ when place.StartsWith("attribute definition child ", StringComparison.Ordinal):
                     // an alternative id in a foreign ALTERNATIVE-ID, after the ReqIF one if there is one
                     var kind = place.Substring("attribute definition child ".Length);
-                    First("ATTRIBUTE-DEFINITION-" + kind).Add(new XElement(Other + "ALTERNATIVE-ID", new XElement(ns + "ALTERNATIVE-ID", new XAttribute("IDENTIFIER", "foreign-alternative-id"))));
+                    First("ATTRIBUTE-DEFINITION-" + kind).Add(ForeignAlternativeId());
                     break;
                 case "default value enumeration value reference":
                     var defaultValueRef = root.Descendants(ns + "DEFAULT-VALUE").Descendants(ns + "ENUM-VALUE-REF").First();

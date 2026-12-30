@@ -314,7 +314,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element or its IDENTIFIER is empty:
+        /// the ReqIF schema allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -326,16 +327,19 @@ namespace ReqIFSharp
                 throw new ArgumentNullException(nameof(reader));
             }
 
-            var alternativeId = new AlternativeId(this);
+            var alternativeId = new AlternativeId();
 
             using (var alternativeIdSubtree = reader.ReadSubtree())
             {
                 alternativeId.ReadXml(alternativeIdSubtree, this.logger);
             }
+
+            this.SetAlternativeId(alternativeId);
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element or its IDENTIFIER is empty:
+        /// the ReqIF schema allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -354,7 +358,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element or its IDENTIFIER is empty:
+        /// the ReqIF schema allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -364,11 +369,77 @@ namespace ReqIFSharp
         /// </param>
         private async Task ReadAlternativeIdInternalAsync(XmlReader reader, CancellationToken token)
         {
-            var alternativeId = new AlternativeId(this);
+            var alternativeId = new AlternativeId();
 
             using (var alternativeIdSubtree = reader.ReadSubtree())
             {
                 await alternativeId.ReadXmlAsync(alternativeIdSubtree, token, this.logger);
+            }
+
+            this.SetAlternativeId(alternativeId);
+        }
+
+        /// <summary>
+        /// Sets the <see cref="AlternativeId"/> to the one that was read, when it has an identifier
+        /// </summary>
+        /// <param name="alternativeId">
+        /// The <see cref="AlternativeId"/> that was read
+        /// </param>
+        private void SetAlternativeId(AlternativeId alternativeId)
+        {
+            if (string.IsNullOrEmpty(alternativeId.Identifier))
+            {
+                return;
+            }
+
+            alternativeId.Ident = this;
+            this.AlternativeId = alternativeId;
+        }
+
+        /// <summary>
+        /// Reads the ALTERNATIVE-ID of an element that has no other child elements. The <see cref="AlternativeId"/>
+        /// stays null when the element is not present.
+        /// </summary>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/>, positioned on the element that may contain the ALTERNATIVE-ID
+        /// </param>
+        private protected void ReadOptionalAlternativeId(XmlReader reader)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                if (subtree.ReadToReqIFDescendant("ALTERNATIVE-ID", this.logger))
+                {
+                    this.ReadAlternativeId(subtree);
+                }
+
+                subtree.SkipForeignElementsToEnd(this.logger);
+            }
+        }
+
+        /// <summary>
+        /// Asynchronously reads the ALTERNATIVE-ID of an element that has no other child elements. The
+        /// <see cref="AlternativeId"/> stays null when the element is not present.
+        /// </summary>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/>, positioned on the element that may contain the ALTERNATIVE-ID
+        /// </param>
+        /// <param name="token">
+        /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
+        /// </param>
+        private protected async Task ReadOptionalAlternativeIdAsync(XmlReader reader, CancellationToken token)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                await subtree.MoveToContentAsync();
+
+                if (await subtree.ReadToReqIFDescendantAsync("ALTERNATIVE-ID", this.logger, token))
+                {
+                    await this.ReadAlternativeIdAsync(subtree, token);
+                }
+
+                await subtree.SkipForeignElementsToEndAsync(this.logger, token);
             }
         }
     }

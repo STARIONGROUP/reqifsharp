@@ -66,7 +66,7 @@ namespace ReqIFSharp
         {
             base.ReadXml(reader);
             
-            this.ReadAlternativeId(reader);
+            this.ReadOptionalAlternativeId(reader);
         }
 
         /// <summary>
@@ -82,7 +82,7 @@ namespace ReqIFSharp
         {
             base.ReadXml(reader);
 
-            await this.ReadAlternativeIdAsync(reader, token);
+            await this.ReadOptionalAlternativeIdAsync(reader, token);
         }
     }
 }

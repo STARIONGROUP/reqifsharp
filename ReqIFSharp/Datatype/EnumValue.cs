@@ -95,10 +95,18 @@ namespace ReqIFSharp
                         continue;
                     }
 
-                    if (subtree.MoveToContent() == XmlNodeType.Element && reader.LocalName == "EMBEDDED-VALUE")
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
                     {
-                        var embeddedValue = new EmbeddedValue(this, this.loggerFactory);
-                        embeddedValue.ReadXml(subtree);
+                        switch (subtree.LocalName)
+                        {
+                            case "ALTERNATIVE-ID":
+                                this.ReadAlternativeId(subtree);
+                                break;
+                            case "EMBEDDED-VALUE":
+                                var embeddedValue = new EmbeddedValue(this, this.loggerFactory);
+                                embeddedValue.ReadXml(subtree);
+                                break;
+                        }
                     }
                 }
             }
@@ -128,10 +136,18 @@ namespace ReqIFSharp
                         continue;
                     }
 
-                    if (await subtree.MoveToContentAsync() == XmlNodeType.Element && reader.LocalName == "EMBEDDED-VALUE")
+                    if (await subtree.MoveToContentAsync() == XmlNodeType.Element)
                     {
-                        var embeddedValue = new EmbeddedValue(this, this.loggerFactory);
-                        embeddedValue.ReadXml(subtree);
+                        switch (subtree.LocalName)
+                        {
+                            case "ALTERNATIVE-ID":
+                                await this.ReadAlternativeIdAsync(subtree, token);
+                                break;
+                            case "EMBEDDED-VALUE":
+                                var embeddedValue = new EmbeddedValue(this, this.loggerFactory);
+                                embeddedValue.ReadXml(subtree);
+                                break;
+                        }
                     }
                 }
             }
