@@ -31,7 +31,7 @@ Each release can be checked for known vulnerabilities:
   gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp --predicate-type https://cyclonedx.org/bom
   ```
 
-- From the release after `11.0.0`, every `.nupkg` and `.snupkg` attached to the GitHub release also has a signed build provenance attestation: the repository, commit and workflow that built it. Verify it with:
+- From `12.0.0`, every `.nupkg` and `.snupkg` attached to the GitHub release also has a signed build provenance attestation: the repository, commit and workflow that built it. Verify it with:
 
   ```
   gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp

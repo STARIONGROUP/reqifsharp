@@ -8,6 +8,10 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ## [Unreleased]
 
+## [12.0.0] - 2026-12-30
+
+ReqIFSharp.Extensions 7.0.0
+
 ### Added
 
 - Attachments, such as images and OLE objects, can be written into a `.reqifz` archive: `Serialize` and `SerializeAsync` have overloads that take a list of `ReqIFAttachment`, and `ReqIFAttachment.FromArchive` and `FromArchiveAsync` read the attachments of an existing archive ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
@@ -20,14 +24,15 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 - A document that was read from a `.reqifz` archive keeps its entry name when it is written to an archive; before, every document was renamed to `{index}_{header identifier}.reqif`. That name is still used for new documents. Set `ReqIF.ArchiveEntryName` to null to get it for a document that was read ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
 - `ReqIFDeserializer` no longer disposes the stream of the caller after reading a `.reqifz` archive, as was already the case for `.reqif`. Dispose the stream yourself if you relied on this ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
 - ReqIFSharp.Extensions: **Breaking:** `QueryFormattedValue()` formats an `AttributeValueEnumeration` as the long names of the selected literals, or the identifier of a literal without a long name, instead of their `OtherContent`, which is free text that most tools leave empty or fill with an internal value. Read `OtherContent` from the literals in `Values` if you need it ([#88](https://github.com/STARIONGROUP/ReqIFSharp/issues/88)).
+- ReqIFSharp.Extensions: update to ReqIFSharp 12.0.0.
 
 ### Fixed
 
 - An existing file is no longer lost when `Serialize` or `SerializeAsync` to a path fails or is cancelled: the output is written to a temporary file in the same folder, which replaces the existing file when it is complete ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
-- An `ALTERNATIVE-ID` that is empty or has an empty `IDENTIFIER`, which the ReqIF schema allows, is read as a null `AlternativeId` and is not written back; before, it was read as an `AlternativeId` without a value. Code that reads `AlternativeId.Identifier` needs a null check ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
+- **Breaking:** An `ALTERNATIVE-ID` that is empty or has an empty `IDENTIFIER`, which the ReqIF schema allows, is read as a null `AlternativeId` and is not written back; before, it was read as an `AlternativeId` without a value. Code that reads `AlternativeId.Identifier` needs a null check ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - The alternative identifier of an `EnumValue` is read; before, it was ignored, so it was lost when a document was read and written again ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - A `SpecHierarchy` keeps its own `IS-TABLE-INTERNAL` when it is read; before, it took the value of its last child that has the attribute ([#105](https://github.com/STARIONGROUP/ReqIFSharp/issues/105)).
-- A datatype without `ALTERNATIVE-ID` is read with a null `AlternativeId` and written back without `ALTERNATIVE-ID`; before, every kind of datatype except the enumeration got an empty alternative identifier. Code that reads `AlternativeId.Identifier` of a datatype needs a null check ([#108](https://github.com/STARIONGROUP/ReqIFSharp/issues/108)).
+- **Breaking:** A datatype without `ALTERNATIVE-ID` is read with a null `AlternativeId` and written back without `ALTERNATIVE-ID`; before, every kind of datatype except the enumeration got an empty alternative identifier. Code that reads `AlternativeId.Identifier` of a datatype needs a null check ([#108](https://github.com/STARIONGROUP/ReqIFSharp/issues/108)).
 - `ExternalObject.QueryLocalData(Stream, Stream)` no longer disposes the archive stream of the caller, so several external objects can be queried from one open stream ([#90](https://github.com/STARIONGROUP/ReqIFSharp/issues/90)).
 - File extensions are compared case-insensitively, so reading and writing a path such as `Export.REQIF`, `.ReqIFZ` or `.ZIP` no longer throws an `ArgumentException` ([#89](https://github.com/STARIONGROUP/ReqIFSharp/issues/89)).
 - The symbols of both packages are published to the nuget.org symbol server as `.snupkg` packages, so debuggers can download them; before, they were built as `.symbols.nupkg` packages that nuget.org refused as duplicates of the packages. The GitHub release has the `.snupkg` files too. Versions already released keep their missing symbols. The symbols use Source Link: a debugger gets the sources from GitHub at the commit the package was built from, which the package now names in its metadata, and generated sources are embedded in the symbols ([#112](https://github.com/STARIONGROUP/ReqIFSharp/issues/112)).
@@ -568,7 +573,8 @@ ReqIFSharp.Extensions 1.0.0-RC1
 
 - First public release under the Apache 2.0 license, after extensive testing on CDP4™.
 
-[Unreleased]: https://github.com/STARIONGROUP/ReqIFSharp/compare/11.0.0...development
+[Unreleased]: https://github.com/STARIONGROUP/ReqIFSharp/compare/12.0.0...development
+[12.0.0]: https://github.com/STARIONGROUP/ReqIFSharp/releases/tag/12.0.0
 [11.0.0]: https://github.com/STARIONGROUP/ReqIFSharp/releases/tag/11.0.0
 [10.1.2]: https://github.com/STARIONGROUP/ReqIFSharp/releases/tag/10.1.2
 [10.1.1]: https://github.com/STARIONGROUP/ReqIFSharp/releases/tag/10.1.1

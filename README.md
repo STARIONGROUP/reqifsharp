@@ -140,7 +140,7 @@ Starting with the release after 10.1.2, each [GitHub release](https://github.com
 gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp --predicate-type https://cyclonedx.org/bom
 ```
 
-Starting with the release after 11.0.0, every `.nupkg` and `.snupkg` of the GitHub release also has a signed build provenance attestation, which proves the repository, commit and workflow that built it:
+Starting with 12.0.0, every `.nupkg` and `.snupkg` of the GitHub release also has a signed build provenance attestation, which proves the repository, commit and workflow that built it:
 
 ```
 gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp
