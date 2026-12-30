@@ -14,6 +14,7 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ### Fixed
 
+- An empty `ALTERNATIVE-ID` element, which the ReqIF schema allows, is read as no alternative identifier; before, it was read as an `AlternativeId` without a value and written back with an empty `IDENTIFIER` ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - The alternative identifier of an `EnumValue` is read; before, it was ignored, so it was lost when a document was read and written again ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - A `SpecHierarchy` keeps its own `IS-TABLE-INTERNAL` when it is read; before, it took the value of its last child that has the attribute ([#105](https://github.com/STARIONGROUP/ReqIFSharp/issues/105)).
 - A datatype without `ALTERNATIVE-ID` is read with a null `AlternativeId` and written back without `ALTERNATIVE-ID`; before, every kind of datatype except the enumeration got an empty alternative identifier ([#108](https://github.com/STARIONGROUP/ReqIFSharp/issues/108)).

@@ -314,7 +314,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element is empty: the ReqIF schema
+        /// allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -326,16 +327,19 @@ namespace ReqIFSharp
                 throw new ArgumentNullException(nameof(reader));
             }
 
-            var alternativeId = new AlternativeId(this);
+            var alternativeId = new AlternativeId();
 
             using (var alternativeIdSubtree = reader.ReadSubtree())
             {
                 alternativeId.ReadXml(alternativeIdSubtree, this.logger);
             }
+
+            this.SetAlternativeId(alternativeId);
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element is empty: the ReqIF schema
+        /// allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -354,7 +358,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element is empty: the ReqIF schema
+        /// allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -364,12 +369,31 @@ namespace ReqIFSharp
         /// </param>
         private async Task ReadAlternativeIdInternalAsync(XmlReader reader, CancellationToken token)
         {
-            var alternativeId = new AlternativeId(this);
+            var alternativeId = new AlternativeId();
 
             using (var alternativeIdSubtree = reader.ReadSubtree())
             {
                 await alternativeId.ReadXmlAsync(alternativeIdSubtree, token, this.logger);
             }
+
+            this.SetAlternativeId(alternativeId);
+        }
+
+        /// <summary>
+        /// Sets the <see cref="AlternativeId"/> to the one that was read, when it has an identifier
+        /// </summary>
+        /// <param name="alternativeId">
+        /// The <see cref="AlternativeId"/> that was read
+        /// </param>
+        private void SetAlternativeId(AlternativeId alternativeId)
+        {
+            if (alternativeId.Identifier == null)
+            {
+                return;
+            }
+
+            alternativeId.Ident = this;
+            this.AlternativeId = alternativeId;
         }
 
         /// <summary>
