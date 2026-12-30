@@ -14,7 +14,7 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ### Fixed
 
-- The alternative identifier of an `EnumValue` is read; before, it was ignored, so it was lost when a document was read and written again.
+- The alternative identifier of an `EnumValue` is read; before, it was ignored, so it was lost when a document was read and written again ([#122](https://github.com/STARIONGROUP/ReqIFSharp/pull/122)).
 - A `SpecHierarchy` keeps its own `IS-TABLE-INTERNAL` when it is read; before, it took the value of its last child that has the attribute ([#105](https://github.com/STARIONGROUP/ReqIFSharp/issues/105)).
 - A datatype without `ALTERNATIVE-ID` is read with a null `AlternativeId` and written back without `ALTERNATIVE-ID`; before, every kind of datatype except the enumeration got an empty alternative identifier ([#108](https://github.com/STARIONGROUP/ReqIFSharp/issues/108)).
 - `ExternalObject.QueryLocalData(Stream, Stream)` no longer disposes the archive stream of the caller, so several external objects can be queried from one open stream ([#90](https://github.com/STARIONGROUP/ReqIFSharp/issues/90)).
