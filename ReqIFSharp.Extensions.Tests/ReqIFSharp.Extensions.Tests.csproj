@@ -39,6 +39,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <None Include="..\ReqIFSharp.Tests\TestData\Datatype-Demo.reqif" Link="TestData\Datatype-Demo.reqif" CopyToOutputDirectory="PreserveNewest" />
         <None Update="TestData\ProR_Traceability-Template-v1.0.reqif">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </None>

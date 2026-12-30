@@ -8,6 +8,10 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ## [Unreleased]
 
+### Changed
+
+- ReqIFSharp.Extensions: **Breaking:** `QueryFormattedValue()` formats an `AttributeValueEnumeration` as the long names of the selected literals, or the identifier of a literal without a long name, instead of their `OtherContent`, which is free text that most tools leave empty or fill with an internal value. Read `OtherContent` from the literals in `Values` if you need it ([#88](https://github.com/STARIONGROUP/ReqIFSharp/issues/88)).
+
 ### Fixed
 
 - `ExternalObject.QueryLocalData(Stream, Stream)` no longer disposes the archive stream of the caller, so several external objects can be queried from one open stream ([#90](https://github.com/STARIONGROUP/ReqIFSharp/issues/90)).
