@@ -230,13 +230,13 @@ namespace ReqIFSharp.Extensions.Services
                 return result;
             }
 
-            var stream = await this.GetSourceStreamAsync(token);
+            using (var stream = await this.GetSourceStreamAsync(token))
+            using (var targetStream = new MemoryStream())
+            {
+                externalObject.QueryLocalData(stream, targetStream);
 
-            var targetStream = new MemoryStream();
-
-            externalObject.QueryLocalData(stream, targetStream);
-
-            result = $"data:{externalObject.MimeType};base64,{Convert.ToBase64String(targetStream.ToArray())}";
+                result = $"data:{externalObject.MimeType};base64,{Convert.ToBase64String(targetStream.ToArray())}";
+            }
 
             if (this.externalObjectDataCache.TryAdd(externalObject, result))
             {

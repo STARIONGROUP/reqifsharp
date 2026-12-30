@@ -11,6 +11,7 @@ namespace ReqIFSharp.Tests.AttributeValueTests
 {
     using System;
     using System.IO;
+    using System.Linq;
 
     using NUnit.Framework;
 
@@ -59,6 +60,35 @@ namespace ReqIFSharp.Tests.AttributeValueTests
             {
                 Assert.Throws<InvalidOperationException>(() => this.externalObject.QueryLocalData(sourceStream, targetStream));
             }
+        }
+
+        [Test]
+        public void Verify_that_QueryLocalData_leaves_the_archive_stream_open()
+        {
+            var reqifPath = Path.Combine(TestContext.CurrentContext.TestDirectory, "TestData", "requirements-and-objects.reqifz");
+
+            var externalObjects = new ReqIFDeserializer().Deserialize(reqifPath).First()
+                .CoreContent.SpecObjects
+                .SelectMany(x => x.Values)
+                .OfType<AttributeValueXHTML>()
+                .SelectMany(x => x.ExternalObjects)
+                .Take(2)
+                .ToList();
+
+            Assert.That(externalObjects, Has.Count.EqualTo(2));
+
+            using var archiveStream = new FileStream(reqifPath, FileMode.Open, FileAccess.Read);
+
+            foreach (var item in externalObjects)
+            {
+                using var target = new MemoryStream();
+
+                item.QueryLocalData(archiveStream, target);
+
+                Assert.That(target.Length, Is.GreaterThan(0));
+            }
+
+            Assert.That(archiveStream.CanRead, Is.True);
         }
     }
 }
