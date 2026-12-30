@@ -40,7 +40,7 @@ namespace ReqIFSharp.Tests
         }
 
         [Test]
-        public async Task Verify_that_an_empty_ALTERNATIVE_ID_is_read_as_no_alternative_identifier([Values] bool isAsync, [Values] bool selfClosing)
+        public async Task Verify_that_an_empty_ALTERNATIVE_ID_is_read_as_no_alternative_identifier([Values] bool isAsync, [Values("self-closing", "whitespace", "empty IDENTIFIER")] string form)
         {
             // every kind of element in this document has an alternative identifier
             var original = TestDocuments.Read("reqifsharpgenerated.reqif");
@@ -52,13 +52,18 @@ namespace ReqIFSharp.Tests
 
             foreach (var wrapper in wrappers)
             {
-                if (selfClosing)
+                switch (form)
                 {
-                    wrapper.RemoveNodes();
-                }
-                else
-                {
-                    wrapper.Elements(name).Remove();
+                    case "self-closing":
+                        wrapper.RemoveNodes();
+                        break;
+                    case "whitespace":
+                        wrapper.Elements(name).Remove();
+                        break;
+                    default:
+                        // earlier versions of the library wrote this for a datatype without an alternative identifier
+                        wrapper.Element(name)!.SetAttributeValue("IDENTIFIER", string.Empty);
+                        break;
                 }
             }
 

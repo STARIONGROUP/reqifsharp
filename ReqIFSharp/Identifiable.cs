@@ -314,8 +314,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element is empty: the ReqIF schema
-        /// allows that, and it means that there is no alternative identifier.
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element or its IDENTIFIER is empty:
+        /// the ReqIF schema allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -338,8 +338,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element is empty: the ReqIF schema
-        /// allows that, and it means that there is no alternative identifier.
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element or its IDENTIFIER is empty:
+        /// the ReqIF schema allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -358,8 +358,8 @@ namespace ReqIFSharp
         }
 
         /// <summary>
-        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element is empty: the ReqIF schema
-        /// allows that, and it means that there is no alternative identifier.
+        /// Reads the ALTERNATIVE-ID. The <see cref="AlternativeId"/> is not set when the element or its IDENTIFIER is empty:
+        /// the ReqIF schema allows that, and it means that there is no alternative identifier.
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/>
@@ -387,7 +387,7 @@ namespace ReqIFSharp
         /// </param>
         private void SetAlternativeId(AlternativeId alternativeId)
         {
-            if (alternativeId.Identifier == null)
+            if (string.IsNullOrEmpty(alternativeId.Identifier))
             {
                 return;
             }
