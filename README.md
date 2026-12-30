@@ -140,6 +140,12 @@ Starting with the release after 10.1.2, each [GitHub release](https://github.com
 gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp --predicate-type https://cyclonedx.org/bom
 ```
 
+Starting with the release after 11.0.0, every `.nupkg` and `.snupkg` of the GitHub release also has a signed build provenance attestation, which proves the repository, commit and workflow that built it:
+
+```
+gh attestation verify ReqIFSharp.x.y.z.nupkg --repo STARIONGROUP/reqifsharp
+```
+
 nuget.org adds its own repository signature to every package it receives, which changes the file, so verify the `.nupkg` attached to the GitHub release; the integrity of a package downloaded from nuget.org is covered by that NuGet signature. Releases are immutable once published.
 
 See [SECURITY.md](SECURITY.md) for how to report a vulnerability.

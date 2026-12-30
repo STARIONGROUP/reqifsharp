@@ -11,8 +11,8 @@ on:
 permissions:
   contents: write
   id-token: write # GitHub OIDC token for NuGet trusted publishing (NuGet/login) and Sigstore signing (actions/attest)
-  attestations: write # persist the SBOM attestation of the packages
-  artifact-metadata: write # record the attestation as a storage record of the packages
+  attestations: write # persist the SBOM and build provenance attestations of the packages
+  artifact-metadata: write # record the attestations as storage records of the packages
 
 jobs:
   release:
@@ -149,6 +149,8 @@ jobs:
           jq -r --arg file "ReqIFSharp.${VERSION}.cdx.json" '"\($file): \(.components | length) components"' "ReleaseBuilds/ReqIFSharp.${VERSION}.cdx.json"
           echo "" >> RELEASE_NOTES.md
           echo "Verify a NuGet package attached to this release against the SBOM \`ReqIFSharp.${VERSION}.cdx.json\`: \`gh attestation verify <package>.nupkg --repo STARIONGROUP/reqifsharp --predicate-type https://cyclonedx.org/bom\`" >> RELEASE_NOTES.md
+          echo "" >> RELEASE_NOTES.md
+          echo "Verify the build provenance of a \`.nupkg\` or \`.snupkg\` attached to this release: \`gh attestation verify <package>.nupkg --repo STARIONGROUP/reqifsharp\`" >> RELEASE_NOTES.md
 
       # A signed attestation binding every .nupkg of the release to the SBOM. Verify a package with
       #   gh attestation verify <package>.nupkg --repo STARIONGROUP/reqifsharp --predicate-type https://cyclonedx.org/bom
@@ -157,6 +159,15 @@ jobs:
         with:
           subject-path: ReleaseBuilds/*.nupkg
           sbom-path: ReleaseBuilds/ReqIFSharp.${{ env.VERSION }}.cdx.json
+
+      # Signed SLSA build provenance: the repository, commit and workflow that built the packages and symbols. Verify with
+      #   gh attestation verify <package>.nupkg --repo STARIONGROUP/reqifsharp
+      - name: Attest build provenance of the packages and symbols
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            ReleaseBuilds/*.nupkg
+            ReleaseBuilds/*.snupkg
 
       # NuGet trusted publishing: the GitHub OIDC token is exchanged for a short-lived API key, so no key is stored
       # in the repository. Needs a trusted publishing policy on nuget.org for this repository and release.yml, and

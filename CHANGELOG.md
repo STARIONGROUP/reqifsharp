@@ -12,6 +12,7 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 - Attachments, such as images and OLE objects, can be written into a `.reqifz` archive: `Serialize` and `SerializeAsync` have overloads that take a list of `ReqIFAttachment`, and `ReqIFAttachment.FromArchive` and `FromArchiveAsync` read the attachments of an existing archive ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
 - `ReqIF.ArchiveEntryName`: the name of the document in the archive it was read from, which can also be set ([#84](https://github.com/STARIONGROUP/ReqIFSharp/issues/84)).
+- Every `.nupkg` and `.snupkg` attached to a GitHub release has a signed build provenance attestation, which proves the repository, commit and workflow that built it. Verify a file with `gh attestation verify <file> --repo STARIONGROUP/reqifsharp`.
 
 ### Changed
 

@@ -38,8 +38,9 @@ on vulnerable ones; it does not run on a push or a pull request. The .NET tools 
 have fixed versions in `.config/dotnet-tools.json`; `dotnet tool restore` installs them.
 
 **Release.** The manually triggered `release.yml` workflow packs, generates a CycloneDX SBOM of
-both packages and attests every `.nupkg` against it, pushes to NuGet, tags, and creates a draft
-GitHub release with the packages, symbols and SBOM. Symbols are `.snupkg` packages
+both packages and attests every `.nupkg` against it, attests the build provenance of every
+`.nupkg` and `.snupkg`, pushes to NuGet, tags, and creates a draft GitHub release with the
+packages, symbols and SBOM. Symbols are `.snupkg` packages
 (`SymbolPackageFormat` in `Directory.Build.targets`), which `dotnet nuget push` pushes with
 their `.nupkg` to the nuget.org symbol server. A `.snupkg` holds only PDBs; Source Link in the
 PDB points the debugger to the sources on GitHub. Releases are immutable once published, so
