@@ -85,7 +85,7 @@ namespace ReqIFSharp
 
             this.ReadXmlAttributes(reader);
 
-            this.ReadAlternativeId(reader);
+            this.ReadOptionalAlternativeId(reader);
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace ReqIFSharp
 
             this.ReadXmlAttributes(reader);
 
-            await this.ReadAlternativeIdAsync(reader, token);
+            await this.ReadOptionalAlternativeIdAsync(reader, token);
         }
 
         /// <summary>

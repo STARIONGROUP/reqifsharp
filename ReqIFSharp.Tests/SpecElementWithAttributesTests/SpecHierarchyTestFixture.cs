@@ -202,6 +202,44 @@ namespace ReqIFSharp.Tests.SpecElementWithAttributesTests
             }
         }
 
+        [TestCase("", "IS-TABLE-INTERNAL=\"true\"", false, true)]
+        [TestCase("IS-TABLE-INTERNAL=\"true\"", "IS-TABLE-INTERNAL=\"false\"", true, false)]
+        [TestCase("IS-TABLE-INTERNAL=\"true\"", "", true, false)]
+        public async Task Verify_that_a_hierarchy_keeps_its_own_IS_TABLE_INTERNAL(string parentAttribute, string childAttribute, bool expectedParent, bool expectedChild)
+        {
+            var xml = $"""
+                      <SPEC-HIERARCHY IDENTIFIER="hierarchy" {parentAttribute}>
+                        <CHILDREN>
+                          <SPEC-HIERARCHY IDENTIFIER="child" {childAttribute} />
+                        </CHILDREN>
+                      </SPEC-HIERARCHY>
+                      """;
+
+            foreach (var isAsync in new[] { false, true })
+            {
+                var content = new ReqIFContent();
+                var specHierarchy = new SpecHierarchy(new Specification(content, null), content, null);
+
+                using var reader = XmlReader.Create(new StringReader(xml), new XmlReaderSettings { Async = true });
+                await reader.MoveToContentAsync();
+
+                if (isAsync)
+                {
+                    await specHierarchy.ReadXmlAsync(reader, CancellationToken.None);
+                }
+                else
+                {
+                    specHierarchy.ReadXml(reader);
+                }
+
+                using (Assert.EnterMultipleScope())
+                {
+                    Assert.That(specHierarchy.IsTableInternal, Is.EqualTo(expectedParent), $"parent, async: {isAsync}");
+                    Assert.That(specHierarchy.Children.Single().IsTableInternal, Is.EqualTo(expectedChild), $"child, async: {isAsync}");
+                }
+            }
+        }
+
         [Test]
         public async Task Verify_that_when_ReadXmlAsync_cancel_throws_OperationCanceledException()
         {

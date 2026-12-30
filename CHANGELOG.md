@@ -14,6 +14,9 @@ The repository ships two NuGet packages that version independently: **ReqIFSharp
 
 ### Fixed
 
+- The alternative identifier of an `EnumValue` is read; before, it was ignored, so it was lost when a document was read and written again.
+- A `SpecHierarchy` keeps its own `IS-TABLE-INTERNAL` when it is read; before, it took the value of its last child that has the attribute ([#105](https://github.com/STARIONGROUP/ReqIFSharp/issues/105)).
+- A datatype without `ALTERNATIVE-ID` is read with a null `AlternativeId` and written back without `ALTERNATIVE-ID`; before, every kind of datatype except the enumeration got an empty alternative identifier ([#108](https://github.com/STARIONGROUP/ReqIFSharp/issues/108)).
 - `ExternalObject.QueryLocalData(Stream, Stream)` no longer disposes the archive stream of the caller, so several external objects can be queried from one open stream ([#90](https://github.com/STARIONGROUP/ReqIFSharp/issues/90)).
 - File extensions are compared case-insensitively, so reading and writing a path such as `Export.REQIF`, `.ReqIFZ` or `.ZIP` no longer throws an `ArgumentException` ([#89](https://github.com/STARIONGROUP/ReqIFSharp/issues/89)).
 - The symbols of both packages are published to the nuget.org symbol server as `.snupkg` packages, so debuggers can download them; before, they were built as `.symbols.nupkg` packages that nuget.org refused as duplicates of the packages. The GitHub release has the `.snupkg` files too. Versions already released keep their missing symbols. The symbols use Source Link: a debugger gets the sources from GitHub at the commit the package was built from, which the package now names in its metadata, and generated sources are embedded in the symbols ([#112](https://github.com/STARIONGROUP/ReqIFSharp/issues/112)).

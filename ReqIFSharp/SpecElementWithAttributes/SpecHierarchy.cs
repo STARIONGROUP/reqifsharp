@@ -500,11 +500,6 @@ namespace ReqIFSharp
 
                 if (reader.MoveToContent() == XmlNodeType.Element && reader.LocalName == "SPEC-HIERARCHY")
                 {
-                    if (bool.TryParse(reader.GetAttribute("IS-TABLE-INTERNAL"), out var isTableInternal))
-                    {
-                        this.IsTableInternal = isTableInternal;
-                    }
-
                     using (var subtree = reader.ReadSubtree())
                     {
                         subtree.MoveToContent();
@@ -537,11 +532,6 @@ namespace ReqIFSharp
 
                 if (await reader.MoveToContentAsync() == XmlNodeType.Element && reader.LocalName == "SPEC-HIERARCHY")
                 {
-                    if (bool.TryParse(reader.GetAttribute("IS-TABLE-INTERNAL"), out var isTableInternal))
-                    {
-                        this.IsTableInternal = isTableInternal;
-                    }
-
                     token.ThrowIfCancellationRequested();
 
                     using (var subtree = reader.ReadSubtree())
