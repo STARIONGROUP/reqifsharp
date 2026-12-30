@@ -108,7 +108,8 @@ namespace ReqIFSharp
         /// Queries the local data from the reqifz file and writes the data to the provided target <see cref="Stream"/>
         /// </summary>
         /// <param name="reqifz">
-        /// The <see cref="Stream"/> that contains the reqifz file to deserialize
+        /// The <see cref="Stream"/> that contains the reqifz file to deserialize. The stream is owned by the caller:
+        /// it is not disposed, so it can be used to query the data of several external objects
         /// </param>
         /// <param name="target">
         /// The target <see cref="Stream"/> to which the data is written
@@ -142,7 +143,7 @@ namespace ReqIFSharp
                 throw new InvalidOperationException($"The Uri of the External Object is not a relative Uri that can be found in the {nameof(reqifz)} file");
             }
 
-            using (var archive = new ZipArchive(reqifz, ZipArchiveMode.Read))
+            using (var archive = new ZipArchive(reqifz, ZipArchiveMode.Read, leaveOpen: true))
             {
                 var zipArchiveEntry = archive.GetEntry(this.Uri);
                 if (zipArchiveEntry != null)
