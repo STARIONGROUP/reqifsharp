@@ -11,8 +11,10 @@
         <PackageTags>ReqIF mbse modeltopia</PackageTags>
         <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
         <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
-        <IncludeSource>true</IncludeSource>
         <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
         <GenerateSBOM>true</GenerateSBOM>
         <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>
