@@ -2,6 +2,7 @@ name: Build & Test & SonarQube
 
 on:
   push:
+    branches: [development, master]
   pull_request:
     types: [opened, synchronize, reopened]
     
@@ -9,6 +10,10 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    env:
+      # a Dependabot run only gets the Dependabot secrets of the repository, and a pull request from a fork gets no
+      # secrets; without the token the build and the tests still run, only the SonarQube analysis is skipped
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,14 +32,17 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore ReqIFSharp.sln
         
-      - name: Sonarqube Begin
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_SCANNER_OPTS: "-Xmx4096m"
+      - name: Install tools
         run: |
           dotnet tool install --global dotnet-sonarscanner
           dotnet tool install --global dotnet-coverage
-          dotnet sonarscanner begin /k:"STARIONGROUP_reqifsharp" /o:"stariongroup" /d:sonar.token="$SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml
+
+      - name: Sonarqube Begin
+        if: env.HAS_SONAR_TOKEN == 'true'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_SCANNER_OPTS: "-Xmx4096m"
+        run: dotnet sonarscanner begin /k:"STARIONGROUP_reqifsharp" /o:"stariongroup" /d:sonar.token="$SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml
 
       - name: Build
         run: dotnet build --no-restore --no-incremental /p:ContinuousIntegrationBuild=true
@@ -43,6 +51,7 @@ jobs:
         run: dotnet-coverage collect "dotnet test ReqIFSharp.sln --no-restore --no-build --verbosity normal" -f xml -o "coverage.xml" 
 
       - name: Sonarqube end
+        if: env.HAS_SONAR_TOKEN == 'true'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"

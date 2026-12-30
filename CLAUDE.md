@@ -31,6 +31,11 @@ any package, transitive included, locally too (`Directory.Build.props`). Fix one
 the transitive package: its version in `Directory.Packages.props` and a `PackageReference` in
 the project that brings it in. See `SECURITY.md`.
 
+**Package updates.** Dependabot (`.github/dependabot.yml`) opens the pull requests that update
+packages, weekly, and ignores the versions that are kept low on purpose. The weekly
+`nuget-reference-check.yml` workflow lists outdated and deprecated packages in its log and fails
+on vulnerable ones; it does not run on a push or a pull request.
+
 **Release.** The manually triggered `release.yml` workflow packs, generates a CycloneDX SBOM of
 both packages and attests every `.nupkg` against it, pushes to NuGet, tags, and creates a draft
 GitHub release with the packages, symbols and SBOM. Symbols are `.snupkg` packages

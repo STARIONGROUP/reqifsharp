@@ -1,10 +1,15 @@
 name: "nuget package reference check"
 
+# The result depends on nuget.org and not on a commit, so the check does not run on a push or a pull request.
+# Outdated and deprecated packages are only listed in the log; Dependabot opens the pull requests that update packages.
+# The run fails on a vulnerable package.
 on:
-  push:
-  pull_request:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -12,36 +17,28 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        # We must fetch at least the immediate parents so that if this is
-        # a pull request then we can checkout the head.
-        fetch-depth: 2
 
     - name: Setup .NET Environment
       uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
       with:
         dotnet-version: 10.0.x
 
+    # fails on a high or critical vulnerability (NuGetAudit, see Directory.Build.props)
     - name: Install dependencies
       run: dotnet restore ReqIFSharp.sln
 
-    - name: Build
-      run: dotnet build ReqIFSharp.sln --no-restore /p:ContinuousIntegrationBuild=true
+    - name: List outdated packages
+      run: dotnet list ReqIFSharp.sln package --outdated --include-transitive
 
-    - name: Checking NuGet vulnerabilites
+    - name: List deprecated packages
+      run: dotnet list ReqIFSharp.sln package --deprecated --include-transitive
+
+    - name: Fail on vulnerable packages
       run: |
-        set -e
-        dotnet list ReqIFSharp.sln package --outdated --include-transitive
-
-        dotnet list ReqIFSharp.sln package --deprecated --include-transitive
-
-        dotnet list ReqIFSharp.sln package --vulnerable --include-transitive 2>&1 | tee vulnerabilities.log
-
-        echo "Analyze dotnet list package command log output..."
-        if grep -q -i "\bcritical\b\|\bhigh\b\|\bmoderate\b\|\blow\b" vulnerabilities.log; then
-            echo "Security Vulnerabilities found"
-            exit 1
-        else
-            echo "No Security Vulnerabilities found"
-            exit 0
+        dotnet list ReqIFSharp.sln package --vulnerable --include-transitive > vulnerabilities.log
+        cat vulnerabilities.log
+        # each vulnerable package is on a line that starts with '>'
+        if grep -qE '^ *>' vulnerabilities.log; then
+          echo "::error::Vulnerable packages found, see the log of this step"
+          exit 1
         fi
