@@ -3,8 +3,8 @@ message: "If you use this software, please cite it as below."
 
 title: "ReqIFSharp"
 abstract: "A .NET library to deserialize (read) and serialize (write) OMG ReqIF documents."
-version: "11.0.0"
-date-released: "2026-12-17"
+version: "12.0.0"
+date-released: "2026-12-30"
 url: "https://github.com/STARIONGROUP/reqifsharp"
 
 authors:
@@ -36,6 +36,6 @@ preferred-citation:
     - name: "Starion Group S.A."
       affiliation: "Starion Group S.A."
       given-names: "MBSE Competence Area Developers"
-  version: "11.0.0"
+  version: "12.0.0"
   url: "https://github.com/STARIONGROUP/reqifsharp"
-  date-released: "2026-12-17"
+  date-released: "2026-12-30"
