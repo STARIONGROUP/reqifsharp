@@ -19,24 +19,26 @@ namespace ReqIFSharp.Tests
     [TestFixture]
     public class SupportedFileExtensionKindExtensionsTestFixture
     {
-        [Test]
-        public void Verify_that_ConvertPathToSupportedFileExtensionKind_returns_the_expected_result()
+        [TestCase("result.reqif", SupportedFileExtensionKind.Reqif)]
+        [TestCase("result.REQIF", SupportedFileExtensionKind.Reqif)]
+        [TestCase("result.ReqIF", SupportedFileExtensionKind.Reqif)]
+        [TestCase("result.reqifz", SupportedFileExtensionKind.Reqifz)]
+        [TestCase("result.REQIFZ", SupportedFileExtensionKind.Reqifz)]
+        [TestCase("result.zip", SupportedFileExtensionKind.Reqifz)]
+        [TestCase("result.ZIP", SupportedFileExtensionKind.Reqifz)]
+        public void Verify_that_ConvertPathToSupportedFileExtensionKind_returns_the_expected_result(string fileName, SupportedFileExtensionKind expected)
         {
-            var reqif = Path.Combine(TestContext.CurrentContext.TestDirectory, "result.reqif");
-            var reqifz = Path.Combine(TestContext.CurrentContext.TestDirectory, "result.reqifz");
-            var zip = Path.Combine(TestContext.CurrentContext.TestDirectory, "result.zip");
+            var path = Path.Combine(TestContext.CurrentContext.TestDirectory, fileName);
 
-            Assert.Multiple(() =>
-            {
-                Assert.That(reqif.ConvertPathToSupportedFileExtensionKind(),
-                    Is.EqualTo(SupportedFileExtensionKind.Reqif));
+            Assert.That(path.ConvertPathToSupportedFileExtensionKind(), Is.EqualTo(expected));
+        }
 
-                Assert.That(reqifz.ConvertPathToSupportedFileExtensionKind(),
-                    Is.EqualTo(SupportedFileExtensionKind.Reqifz));
-
-                Assert.That(zip.ConvertPathToSupportedFileExtensionKind(),
-                    Is.EqualTo(SupportedFileExtensionKind.Reqifz));
-            });
+        [TestCase("result.xml")]
+        [TestCase("result.REQIFX")]
+        [TestCase("result")]
+        public void Verify_that_ConvertPathToSupportedFileExtensionKind_throws_for_an_unsupported_extension(string fileName)
+        {
+            Assert.That(() => fileName.ConvertPathToSupportedFileExtensionKind(), Throws.ArgumentException);
         }
     }
 }

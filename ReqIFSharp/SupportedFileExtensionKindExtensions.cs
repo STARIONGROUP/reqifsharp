@@ -18,14 +18,15 @@ namespace ReqIFSharp
     public static class SupportedFileExtensionKindExtensions
     {
         /// <summary>
-        /// extension method that converts the provided string-based file URI (path) to a <see cref="SupportedFileExtensionKind"/>
+        /// extension method that converts the provided string-based file URI (path) to a <see cref="SupportedFileExtensionKind"/>;
+        /// the extension is compared case-insensitively
         /// </summary>
         /// <param name="fileUri"></param>
         /// <returns></returns>
         /// <exception cref="ArgumentException"></exception>
         public static SupportedFileExtensionKind ConvertPathToSupportedFileExtensionKind(this string fileUri)
         {
-            var extension = Path.GetExtension(fileUri);
+            var extension = Path.GetExtension(fileUri)?.ToLowerInvariant();
 
             switch (extension)
             {
